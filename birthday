@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Seonty 💖</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        background: linear-gradient(135deg, #ff758c, #ff7eb3);
+        font-family: 'Segoe UI', sans-serif;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        color: #fff;
+    }
+
+    /* Instagram square */
+    .insta-frame {
+        width: 1080px;
+        height: 1080px;
+        max-width: 95vmin;
+        max-height: 95vmin;
+        background: rgba(255,255,255,0.15);
+        backdrop-filter: blur(14px);
+        border-radius: 30px;
+        box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        text-align: center;
+        padding: 60px;
+        cursor: pointer;
+        animation: fadeIn 1.8s ease;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: scale(0.95); }
+        to { opacity: 1; transform: scale(1); }
+    }
+
+    /* Floating hearts */
+    .hearts span {
+        position: absolute;
+        bottom: -50px;
+        font-size: 26px;
+        animation: floatUp 9s linear infinite;
+        opacity: 0.7;
+    }
+
+    .hearts span:nth-child(1) { left: 10%; animation-delay: 0s; }
+    .hearts span:nth-child(2) { left: 25%; animation-delay: 2s; }
+    .hearts span:nth-child(3) { left: 40%; animation-delay: 4s; }
+    .hearts span:nth-child(4) { left: 55%; animation-delay: 1s; }
+    .hearts span:nth-child(5) { left: 70%; animation-delay: 3s; }
+    .hearts span:nth-child(6) { left: 85%; animation-delay: 5s; }
+
+    @keyframes floatUp {
+        0% { transform: translateY(0) scale(1); opacity: 0; }
+        10% { opacity: 0.8; }
+        100% { transform: translateY(-120vh) scale(1.6); opacity: 0; }
+    }
+
+    h1 {
+        font-size: 3.2rem;
+        margin-bottom: 15px;
+        text-shadow: 0 0 25px rgba(255,255,255,0.9);
+    }
+
+    .tap {
+        font-size: 1.2rem;
+        opacity: 0.85;
+        animation: pulse 1.6s infinite;
+    }
+
+    @keyframes pulse {
+        0% { opacity: 0.6; }
+        50% { opacity: 1; }
+        100% { opacity: 0.6; }
+    }
+
+    .message {
+        display: none;
+        font-size: 1.25rem;
+        line-height: 1.9;
+        margin-top: 20px;
+        min-height: 260px;
+    }
+
+    .signature {
+        margin-top: 35px;
+        font-style: italic;
+        opacity: 0.9;
+    }
+
+    .heart-big {
+        font-size: 3.5rem;
+        margin-bottom: 20px;
+        animation: heartbeat 1.4s infinite;
+    }
+
+    @keyframes heartbeat {
+        0% { transform: scale(1); }
+        25% { transform: scale(1.2); }
+        50% { transform: scale(1); }
+        75% { transform: scale(1.15); }
+        100% { transform: scale(1); }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="hearts">
+    <span>❤️</span>
+    <span>💖</span>
+    <span>💕</span>
+    <span>💗</span>
+    <span>💘</span>
+    <span>❤️</span>
+</div>
+
+<div class="insta-frame" onclick="revealMessage()">
+    <div id="content">
+        <div class="heart-big">❤️</div>
+        <h1>Happy Birthday, Seonty</h1>
+        <div class="tap">Tap anywhere to reveal 💫</div>
+
+        <div class="message" id="message"></div>
+
+        <div class="signature" id="signature"></div>
+    </div>
+</div>
+
+<script>
+    const text = [
+        "Even if time and silence stood between us,",
+        "some people never really leave your thoughts.",
+        "",
+        "Today, I just wanted to remind you",
+        "that you’re remembered, appreciated,",
+        "and quietly wished happiness — always.",
+        "",
+        "May this year bring you gentle smiles,",
+        "unexpected joy, and moments",
+        "that feel warm long after they pass.",
+        "",
+        "Somewhere between friendship",
+        "and something unspoken,",
+        "there’s a place where my wishes for you live."
+    ];
+
+    let started = false;
+
+    function revealMessage() {
+        if (started) return;
+        started = true;
+
+        document.querySelector(".tap").style.display = "none";
+        const messageDiv = document.getElementById("message");
+        messageDiv.style.display = "block";
+
+        let line = 0;
+        let char = 0;
+
+        function type() {
+            if (line < text.length) {
+                if (char < text[line].length) {
+                    messageDiv.innerHTML += text[line].charAt(char);
+                    char++;
+                    setTimeout(type, 40);
+                } else {
+                    messageDiv.innerHTML += "<br>";
+                    line++;
+                    char = 0;
+                    setTimeout(type, 400);
+                }
+            } else {
+                document.getElementById("signature").innerHTML =
+                    "— Tanveer 🌹";
+            }
+        }
+        type();
+    }
+</script>
+
+</body>
+</html>
